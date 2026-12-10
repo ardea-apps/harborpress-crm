@@ -174,6 +174,16 @@ swap). Leave `Mailtrap API URL` blank to use production sending normally.
 4. Run **SENDER → Test Send**. Confirm the test email(s) arrive.
 5. Only once both look correct: **SENDER → Send**.
 
+**Scheduling a send (optional).** Instead of step 5, use
+**SENDER → Schedule Send**. Enter a date and time (`YYYY-MM-DD HH:MM`,
+script time zone; earliest is about 5 minutes ahead) and confirm. Mode,
+subject, issue, groups and HTML file are frozen at that moment. Check or
+cancel with **SENDER → Show Schedule** / **Cancel Scheduled Send**. Only one
+send can be scheduled at a time. Google fires time-driven triggers within
+roughly 15 minutes of the requested time. When the run finishes, a row is
+added to the `Send Log` tab and a summary is emailed to `Test Email 1`. To
+test safely, schedule a send to a one-contact test group a few minutes out.
+
 **Double-check key names exactly.** `getConfig()` matches Config keys by
 exact string — a typo like "Driver Folder ID" instead of "Drive Folder ID"
 fails silently (the value is just never found) rather than throwing an

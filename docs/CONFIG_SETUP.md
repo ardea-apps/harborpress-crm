@@ -50,7 +50,7 @@ The `Contacts` tab has these 15 columns, in this order:
 | N | Last Issue |
 | O | Last Sent |
 
-`Sync Log` and `Duplicates Review` tabs are created automatically by the code
+`Sync Log`, `Duplicates Review` and `Send Log` tabs are created automatically by the code
 when needed — you don't need to create these yourself.
 
 ---
@@ -87,7 +87,7 @@ One key per row. Order doesn't matter — the code reads these by key name.
 | `Newsletter Issue` | Yes (newsletter mode only) | An identifier for this issue (e.g. "Vol 2 No 4") — prevents re-sending to someone already marked with this issue. |
 | `Mailtrap API Key` | Yes (for sending) | Your Mailtrap sending API key. |
 | `Mailtrap API URL` | No | Overrides the default production endpoint (`https://send.api.mailtrap.io/api/send`). Use this for Mailtrap's sandbox/testing mode, whose endpoint includes an inbox-specific ID (e.g. `https://sandbox.api.mailtrap.io/api/send/1234567`) rather than being a simple hostname swap. Leave blank for normal production sending. |
-| `Test Email 1` / `2` / `3` | No | Addresses used by **Test Send**. At least one needed to use Test Send. |
+| `Test Email 1` / `2` / `3` | No | Addresses used by **Test Send**. At least one needed to use Test Send. Test Email 1 also receives the summary after a scheduled send. |
 | `Donor API Key` | No | Your donor platform's API key. **Leave blank to turn donor sync off** — this is the intended way to disable it, not an error state. |
 | `Donor Group Name` | No | Group name applied to synced donors. Defaults to `Donor` if blank. |
 | `Last Donor Sync` | No — leave blank | Auto-filled by the code after each sync run. Don't set manually except to backfill (see `givebutter_sync.gs` header comment). |
@@ -165,7 +165,7 @@ See `SETUP_GUIDE.md` for the ordered first-time setup and test steps.
 
 ---
 
-
+## Swapping the donor platform
 
 `givebutter_sync.gs` is the reference implementation, built for Givebutter.
 To integrate a different platform:
@@ -181,9 +181,9 @@ To integrate a different platform:
 `unified_sender.gs`'s `sendViaMailtrap()` is the one function tied to
 Mailtrap specifically. Swapping providers means replacing this function's
 request format and `MAILTRAP_URL`, while keeping its signature
-(`apiKey, fromEmail, toEmail, toName, fromName, subject, htmlBody, unsubscribeUrl`)
-so the rest of the sending logic (`dryRun`, `testSend`, `send`) doesn't need
-to change.
+(`apiUrl, apiKey, fromEmail, toEmail, toName, fromName, subject, htmlBody, unsubscribeUrl`)
+so the rest of the sending logic (`dryRun`, `testSend`, `send`, and the
+scheduled send in `runScheduledSend`) doesn't need to change.
 
 ---
 

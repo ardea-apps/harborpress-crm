@@ -15,7 +15,8 @@ Part of the [HarborPress](https://harborpress.net) toolkit.
   name, email and phone only).
 - **Email sender** — sends newsletters or targeted group emails via
   [Mailtrap](https://mailtrap.io), with dry-run and test-send safeguards
-  before anything goes to real recipients.
+  before anything goes to real recipients. A send can also be scheduled
+  for later and runs on Google's servers, so no computer needs to be on.
 - **Public subscribe/unsubscribe pages** — static HTML, no server or
   database required beyond the Apps Script backend itself.
 - **Optional donor sync** — pulls new donors from Givebutter automatically
@@ -58,6 +59,16 @@ docs/   → setup guide and full Config reference
 ```
 
 ## Changelog
+
+**v1.2** — Schedule Send in the sender: **SENDER → Schedule Send** queues a
+send for a later date and time. Mode, subject, issue, groups and HTML file are
+frozen when you schedule, so later Config edits don't change the queued send.
+The send runs from a time-driven trigger, continues automatically if it hits
+the 6-minute execution limit or a Mailtrap rate limit, skips contacts already
+sent, logs each run to a `Send Log` tab and emails a summary to Test Email 1.
+New menu items: Show Schedule and Cancel Scheduled Send. Update
+`unified_sender.gs` only; no web app redeploy and no Config changes needed.
+Removed an obsolete note about the old GAS unsubscribe handler.
 
 **v1.1** — Multi-select group filter in the CRM sidebar: check one or more
 groups (from the Config group list), match any or require all, combined with
